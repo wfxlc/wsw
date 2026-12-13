@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Merry Christmas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#06040c;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ===== MS-DOS 开机 ===== */
+#boot{position:fixed;inset:0;z-index:999;background:#000;
+  font-family:"Courier New","Consolas",monospace;
+  color:#c0c0c0;font-size:clamp(11px,1.6vw,15px);line-height:1.6;
+  padding:clamp(16px,4vh,40px) clamp(16px,4vw,48px);
+  white-space:pre-wrap;overflow:hidden;transition:opacity .8s ease}
+#boot.hide{opacity:0;pointer-events:none}
+#boot .g{color:#3ad23a}
+#boot .w{color:#ffffff}
+#boot .y{color:#f0d060}
+#boot .bar{display:inline-block;color:#3ad23a;letter-spacing:1px}
+#boot .cur{display:inline-block;width:.6em;height:1.1em;background:#c0c0c0;
+  vertical-align:text-bottom;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ===== 祝福特 ===== */
+#final{position:fixed;inset:0;z-index:1000;background:#000;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:8vw;text-align:center;transition:opacity .9s ease}
+#final.on{display:flex}
+#final.off{opacity:0;pointer-events:none}
+#final h1{font-family:"Great Vibes","Brush Script MT",cursive;
+  font-size:clamp(34px,7vw,72px);font-weight:400;color:#fff0f6;
+  letter-spacing:1px;text-shadow:0 0 30px rgba(255,180,215,.55);
+  animation:fadeUp 1.2s ease both}
+#final .line{width:0;height:1px;margin:14px auto 18px;
+  background:linear-gradient(90deg,transparent,rgba(255,210,230,.9),transparent);
+  animation:lineGrow 1s .9s ease forwards}
+#final p{font-size:clamp(15px,3.4vw,22px);color:#ffd9e7;letter-spacing:3px;
+  line-height:2;text-shadow:0 0 18px rgba(255,180,215,.5);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  animation:fadeUp 1.2s .6s ease both}
+#final .heart{margin-top:26px;font-size:clamp(20px,4vw,30px);color:#ff8fb4;
+  animation:pulse 1.9s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{to{width:min(70vw,320px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
+
+/* ===== 视频 ===== */
+#stage{position:fixed;inset:0;z-index:1;background:#000;
+  display:flex;align-items:center;justify-content:center}
+#vid{max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block;background:#000;
+  outline:none;cursor:none}
+#vid::-webkit-media-controls,
+#vid::-webkit-media-controls-panel,
+#vid::-webkit-media-controls-start-playback-button,
+#vid::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none}
+#vid::-moz-media-controls{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <video id="vid" playsinline webkit-playsinline preload="auto" muted loop
+         disablepictureinpicture disableremoteplayback
+         src="./mmexport1797154894163.mp4"></video>
+</div>
+
+<div id="boot"></div>
+
+<div id="final">
+  <h1>Merry Christmas</h1>
+  <div class="line"></div>
+  <p>愿你被这个世界温柔对待</p>
+  <p>然后，一直一直在一起</p>
+  <div class="heart">&#9829;</div>
+</div>
+
+<script>
+/* ===== MS-DOS 开机动画（沿用原版，提示语改中文） ===== */
+const BOOT_LINES=[
+  {t:'Microsoft(R) MS-DOS(R) Version 6.22',c:'w'},
+  {t:'               (C)Copyright Microsoft Corp 1981-1994.',c:''},
+  {t:''},
+  {t:'正在检测扩展内存... ',c:'',done:'[正常]'},
+  {t:'正在配置 IDE 控制器... ',c:'',done:'[正常]'},
+  {t:'正在加载 XMS 驱动程序... ',c:'',done:'[正常]'},
+  {t:'正在检测显示适配器... ',c:'',done:'VGA'},
+  {t:''},
+  {t:'正在启动圣诞服务...',c:'g'},
+  {t:''},
+  {t:'正在加载 love.sys',c:'y'},
+  {t:'[',c:'g',bar:true},
+  {t:''},
+  {t:'圣诞快乐！',c:'w',big:true}
+];
+const bootEl=document.getElementById('boot');
+const finalEl=document.getElementById('final');
+const vid=document.getElementById('vid');
+let bli=0,bci=0,bhtml='';
+
+function bootType(){
+  if(bli>=BOOT_LINES.length){
+    bootEl.innerHTML=bhtml+'<span class="cur"></span>';
+    setTimeout(showFinal,700);
+    return;
+  }
+  const L=BOOT_LINES[bli];
+  if(!L.t){bhtml+='\n';bli++;bci=0;setTimeout(bootType,180);return;}
+  if(L.bar){
+    let pct=0;
+    const barInt=setInterval(()=>{
+      pct+=2;
+      const filled='='.repeat(Math.floor(pct/2));
+      const empty=' '.repeat(50-Math.floor(pct/2));
+      bootEl.innerHTML=bhtml+'<span class="bar">['+filled+empty+'] '+pct+'%</span>';
+      if(pct>=100){
+        clearInterval(barInt);
+        bhtml+='[ 100%]\n';bli++;bci=0;
+        setTimeout(bootType,300);
+      }
+    },40);
+    return;
+  }
+  if(bci<L.t.length){
+    const ch=L.t[bci];
+    bhtml+=ch==='"'?'&quot;':ch==='<'?'&lt;':ch;
+    bci++;
+    bootEl.innerHTML=bhtml+'<span class="cur"></span>';
+    setTimeout(bootType,L.big?60:12+Math.random()*18);
+  }else{
+    if(L.done)bhtml+='<span class="g">'+L.done+'</span>';
+    bhtml+='\n';bli++;bci=0;
+    bootEl.innerHTML=bhtml+'<span class="cur"></span>';
+    setTimeout(bootType,L.big?400:150);
+  }
+}
+
+/* 开机完成 → 中文祝福 → 自动放视频 */
+function showFinal(){
+  bootEl.classList.add('hide');
+  finalEl.classList.add('on');
+  playVideo();                      // 祝福期间视频就在后面静音预跑
+  setTimeout(()=>{
+    finalEl.classList.add('off');
+    setTimeout(()=>{
+      finalEl.classList.remove('on');
+      finalEl.classList.remove('off');
+      bootEl.style.display='none';
+      vid.muted=false;              // 转成有声
+      const p=vid.play();
+      if(p&&p.catch)p.catch(()=>{vid.muted=true;vid.play();});
+    },900);
+  },4200);
+}
+
+function playVideo(){
+  if(vid.readyState>=2){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(()=>{});return;}
+  vid.load();
+  const go=()=>{vid.removeEventListener('canplay',go);vid.muted=true;
+    const p=vid.play();if(p&&p.catch)p.catch(()=>{});};
+  vid.addEventListener('canplay',go);
+}
+
+/* 点一下可暂停/继续，不显示任何控件 */
+vid.addEventListener('click',()=>{
+  if(vid.paused)vid.play();else vid.pause();
+});
+
+setTimeout(bootType,300);
+</script>
+</body>
+</html>
