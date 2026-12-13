@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:100%; height:100%; background:#000; overflow:hidden; }
+body { font-family:"Courier New",Consolas,"微软雅黑",monospace; color:#7dffb2; }
+
+/* ===== 开机动画 ===== */
+#boot {
+  position:fixed; inset:0; background:#000; z-index:10;
+  padding:4vw; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-start;
+  transition:opacity .9s ease;
+}
+#boot.off { opacity:0; pointer-events:none; }
+#bootLog { font-size:min(3.6vw,15px); line-height:1.8; white-space:pre-wrap; text-shadow:0 0 8px rgba(125,255,178,.55); }
+#bootLog .dim { color:#3d7d5c; }
+#bootLog .warn { color:#ffd479; }
+#cursor { display:inline-block; width:0.6em; height:1em; background:#7dffb2; vertical-align:-0.12em; animation:blink .9s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+
+/* 进度条 */
+#barWrap { margin-top:3.2vh; width:100%; max-width:520px; }
+#barWrap .label { font-size:min(3.2vw,13px); color:#4fae7f; margin-bottom:6px; letter-spacing:1px; }
+#bar { height:6px; width:100%; background:#0d2a1e; border:1px solid #1e5c40; }
+#barIn { height:100%; width:0%; background:linear-gradient(90deg,#2d8c62,#7dffb2); box-shadow:0 0 12px #7dffb2; }
+
+/* 祝福语 */
+#bless {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2.6vh;
+  opacity:0; transition:opacity 1.1s ease; padding:8vw; text-align:center;
+}
+#bless.on { opacity:1; }
+#bless h1 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:min(9vw,52px); font-weight:400; letter-spacing:3px;
+  color:#eafff5; text-shadow:0 0 24px rgba(125,255,178,.7),0 0 60px rgba(125,255,178,.35);
+}
+#bless p { font-size:min(4.2vw,18px); color:#8fe3b8; letter-spacing:2px; text-shadow:0 0 18px rgba(125,255,178,.5); }
+#bless .heart { font-size:min(5vw,22px); color:#ff8fb4; text-shadow:0 0 20px rgba(255,143,180,.8); animation:pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:.85;} 50%{transform:scale(1.15);opacity:1;} }
+
+/* 雪花 */
+#snow { position:fixed; inset:0; pointer-events:none; z-index:11; opacity:0; transition:opacity 1s; }
+#snow.on { opacity:1; }
+.flake { position:absolute; top:-6vh; color:#dff7ea; opacity:.75; animation:fall linear infinite; }
+@keyframes fall {
+  0% { transform:translateY(0) translateX(0) rotate(0deg); }
+  100% { transform:translateY(112vh) translateX(3vw) rotate(360deg); }
+}
+
+/* ===== 视频 ===== */
+#stage { position:fixed; inset:0; background:#000; display:flex; align-items:center; justify-content:center; }
+#vid {
+  width:100%; height:100%; object-fit:cover; display:block;
+  background:#000; cursor:none;
+}
+#vid::-webkit-media-controls,
+#vid::-webkit-media-controls-panel,
+#vid::-webkit-media-controls-start-playback-button,
+#vid::-webkit-media-controls-enclosure { display:none !important; -webkit-appearance:none; }
+#vid::-moz-media-controls { display:none !important; }
+video { outline:none; }
+
+#tap {
+  position:fixed; inset:0; z-index:12; display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.3); color:#eafff5; font-size:min(4.5vw,18px);
+  letter-spacing:2px; cursor:pointer; transition:opacity .5s;
+}
+#tap.hide { opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <video id="vid" playsinline webkit-playsinline preload="auto" muted loop
+         src="./mmexport1797154894163.mp4"></video>
+</div>
+
+<div id="snow"></div>
+
+<div id="boot">
+  <div id="bootLog"></div>
+  <div id="barWrap">
+    <div class="label">正在加载回忆 ...</div>
+    <div id="bar"><div id="barIn"></div></div>
+  </div>
+  <div id="bless">
+    <h1>圣诞快乐</h1>
+    <p>愿你往后每一天都被温柔对待</p>
+    <p>然后，一直在一起</p>
+    <div class="heart">&#9829;</div>
+  </div>
+</div>
+
+
+
+<script>
+const LOG = [
+  ['WW-BOOT v2.6.12 系统初始化 ...', ''],
+  ['[ 正常 ] 内存自检 ............ 1024 KB', 'dim'],
+  ['[ 正常 ] 检测显示器 .......... CRT-80x25', 'dim'],
+  ['[ 正常 ] 加载内核 ............ xmas.ker', 'dim'],
+  ['[ 正常 ] 挂载 回忆分区 ........ 只读，永久保留', 'dim'],
+  ['[ 警告 ] 时间同步失败 ........ 已校正为 12 月 25 日', 'warn'],
+  ['[ 正常 ] 载入旧录像 .......... mmexport', 'dim'],
+  ['[ 正常 ] 祝福模块 ............ 已就绪', 'dim'],
+  ['[ 正常 ] 心跳频率 ............ 稳定', 'dim'],
+  ['', ''],
+  ['系统已就绪。', '']
+];
+
+const logEl  = document.getElementById('bootLog');
+const barIn  = document.getElementById('barIn');
+const boot   = document.getElementById('boot');
+const bless  = document.getElementById('bless');
+const snow   = document.getElementById('snow');
+const vid    = document.getElementById('vid');
+const tap    = document.getElementById('tap');
+
+let li = 0;
+function typeLine() {
+  if (li >= LOG.length) { startBar(); return; }
+  const [text, cls] = LOG[li++];
+  const div = document.createElement('div');
+  if (cls) div.className = cls;
+  div.textContent = text;
+  logEl.appendChild(div);
+  const cur = document.createElement('span');
+  cur.id = 'cursor';
+  logEl.appendChild(cur);
+  setTimeout(typeLine, text === '' ? 120 : 180 + Math.random() * 160);
+}
+
+function startBar() {
+  const c = document.getElementById('cursor');
+  if (c) c.remove();
+  let p = 0;
+  const t = setInterval(() => {
+    p += Math.random() * 9 + 3;
+    if (p >= 100) { p = 100; clearInterval(t); setTimeout(showBless, 380); }
+    barIn.style.width = p + '%';
+  }, 110);
+}
+
+function showBless() {
+  logEl.style.transition = 'opacity .6s';
+  logEl.style.opacity = '0';
+  const bw = document.getElementById('barWrap');
+  bw.style.transition = 'opacity .6s';
+  bw.style.opacity = '0';
+  bless.classList.add('on');
+  makeSnow();
+  snow.classList.add('on');
+  setTimeout(() => {
+    boot.classList.add('off');
+    setTimeout(() => { boot.style.display = 'none'; }, 1000);
+    playVideo();
+  }, 4200);
+}
+
+function makeSnow() {
+  const chars = ['\u2744','\u2745','\u2746','\u2726','*','.'];
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement('div');
+    s.className = 'flake';
+    s.textContent = chars[Math.floor(Math.random() * chars.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (Math.random() * 12 + 8) + 'px';
+    s.style.animationDuration = (Math.random() * 8 + 7) + 's';
+    s.style.animationDelay = (Math.random() * 8) + 's';
+    snow.appendChild(s);
+  }
+}
+
+function playVideo() {
+  // 先静音自动播（手机浏览器允许），成功后再尝试打开声音
+  vid.muted = true;
+  vid.play().then(() => {
+    vid.muted = false;
+    const p2 = vid.play();
+    if (p2 && p2.catch) p2.catch(() => {});
+  }).catch(() => {
+    vid.muted = false;
+    const p = vid.play();
+    if (p && p.catch) p.catch(() => {});
+  });
+}
+
+vid.addEventListener('click', () => {
+  if (vid.paused) vid.play(); else vid.pause();
+});
+
+setTimeout(typeLine, 500);
+</script>
+</body>
+</html>
