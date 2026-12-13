@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
@@ -144,24 +144,25 @@ function bootType(){
 function showFinal(){
   bootEl.classList.add('hide');
   finalEl.classList.add('on');
-  playVideo();                      // 祝福期间视频就在后面静音预跑
+  vid.muted=false;
+  playVideo();                      // 祝福期间视频在后面预跑
   setTimeout(()=>{
     finalEl.classList.add('off');
     setTimeout(()=>{
       finalEl.classList.remove('on');
       finalEl.classList.remove('off');
       bootEl.style.display='none';
-      vid.muted=false;              // 转成有声
+      vid.muted=false;
       const p=vid.play();
-      if(p&&p.catch)p.catch(()=>{vid.muted=true;vid.play();});
+      if(p&&p.catch)p.catch(()=>{});
     },900);
   },4200);
 }
 
 function playVideo(){
-  if(vid.readyState>=2){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(()=>{});return;}
+  if(vid.readyState>=2){const p=vid.play();if(p&&p.catch)p.catch(()=>{});return;}
   vid.load();
-  const go=()=>{vid.removeEventListener('canplay',go);vid.muted=true;
+  const go=()=>{vid.removeEventListener('canplay',go);
     const p=vid.play();if(p&&p.catch)p.catch(()=>{});};
   vid.addEventListener('canplay',go);
 }
