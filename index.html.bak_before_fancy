@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>年度报告 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2a2a2a,#0d0d0d 70%)}
+#phone{position:relative;width:min(100vw,calc(100vh*390/844));height:min(100vh,calc(100vw*844/390));background:#000;border-radius:min(46px,7vh);overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.8),0 0 0 10px #1b1b1b,0 0 0 12px #333}
+@media (max-aspect-ratio:390/844){#phone{width:100vw;height:100vh;border-radius:0;box-shadow:none}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#111;transition:opacity .35s, transform .35s}
+.hidden{opacity:0;pointer-events:none;transform:scale(.97)}
+/* home */
+#home{background:linear-gradient(160deg,#3a2a3a 0%,#1e1a2a 45%,#14131c 100%);align-items:center}
+status{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 24px 0;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3px}
+.st-right{display:flex;gap:5px;align-items:center}
+.bat{width:22px;height:11px;border:1.5px solid #fff;border-radius:3px;position:relative;padding:1px}
+.bat:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:#fff;border-radius:0 1px 1px 0}
+.bat i{display:block;height:100%;width:72%;background:#fff;border-radius:1px}
+#home .clock{margin-top:14vh;color:#fff;text-align:center}
+#home .clock .t{font-size:74px;font-weight:200;letter-spacing:-2px;line-height:1}
+#home .clock .d{font-size:15px;opacity:.75;margin-top:4px;font-weight:300}
+#apps{margin-top:8vh;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;width:74%}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.app .ic{width:62px;height:62px;border-radius:16px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.4);position:relative;transition:transform .15s}
+.app:active .ic{transform:scale(.9)}
+.app .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.app .ic.wx{background:#1b1b1b;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.app span{color:#fff;font-size:11px;text-shadow:0 1px 2px rgba(0,0,0,.6);opacity:.92}
+.app .badge{position:absolute;top:-4px;right:-4px;background:#fa5151;color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-weight:600}
+#home .bar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.ghost-row{margin-top:6vh;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;width:74%}
+.ghost{width:62px;height:62px;border-radius:16px;background:rgba(255,255,255,.08)}
+/* wechat */
+#wechat{background:#ededed}
+.nav{height:52px;background:#ededed;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:.5px solid #d6d6d6;flex:none}
+.nav .title{font-size:17px;font-weight:600;color:#191919}
+.nav .back{position:absolute;left:12px;font-size:24px;color:#191919;cursor:pointer;line-height:1;padding:4px 8px}
+.nav .more{position:absolute;right:14px;font-size:20px;color:#191919;letter-spacing:1px}
+.list{flex:1;overflow-y:auto;background:#fff;padding-top:0}
+.cell{display:flex;padding:12px 16px;gap:12px;align-items:center;border-bottom:.5px solid #e5e5e5;cursor:pointer;background:#fff}
+.cell:active{background:#e8e8e8}
+.cell .av{width:48px;height:48px;border-radius:5px;object-fit:cover;flex:none}
+.cell .mid{flex:1;min-width:0}
+.cell .nm{font-size:16px;color:#191919}
+.cell .sub{font-size:13px;color:#9a9a9a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .rt{font-size:11px;color:#b2b2b2;align-self:flex-start;margin-top:3px}
+/* chat */
+#chat{background:#ededed}
+#chat .msgs{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:2px;-webkit-overflow-scrolling:touch}
+.msg{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;max-width:100%;animation:pop .18s ease-out}
+.msg .av{width:38px;height:38px;border-radius:5px;object-fit:cover;flex:none}
+.bub{max-width:70%;padding:9px 12px;border-radius:6px;font-size:15.5px;line-height:1.45;word-break:break-word;position:relative;color:#191919}
+.msg.left .bub{background:#fff;border-top-left-radius:2px}
+.msg.right{flex-direction:row-reverse}
+.msg.right .bub{background:#95ec69;border-top-right-radius:2px}
+.msg.right .bub:after{content:"";position:absolute;right:-5px;top:12px;border:5px solid transparent;border-left-color:#95ec69}
+.msg.left .bub:after{content:"";position:absolute;left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff}
+.bub.img{padding:3px;background:#fff!important}
+.bub.img img{display:block;max-width:190px;border-radius:4px}
+.bub.emo{background:transparent!important;padding:2px}
+.bub.emo img{width:90px;display:block}
+.bub.voice{cursor:pointer;min-width:70px;padding:9px 14px}
+.bub.voice .dur{font-size:13px;color:#666;margin-left:4px}
+.bub.voice .wave{display:inline-flex;align-items:center;gap:2px;height:14px;vertical-align:middle;margin-left:6px}
+.bub.voice .wave i{width:2px;background:#444;border-radius:1px;display:block}
+.bub.voice.playing .wave i{animation:w .6s infinite alternate}
+@keyframes w{from{height:3px}to{height:14px}}
+.bub.sys{background:#dcdcdc!important;color:#666;font-size:12.5px;text-align:center;margin:0 auto}
+.msg.sysrow{justify-content:center}
+.msg.sysrow .av{display:none}
+.msg.sysrow .bub:after{display:none}
+.msg.sysrow .bub{max-width:85%}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.timebar{text-align:center;color:#a0a0a0;font-size:12px;margin:8px 0}
+.inputbar{flex:none;background:#f7f7f7;border-top:.5px solid #ddd;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.inputbar .box{flex:1;height:36px;border-radius:6px;background:#fff;display:flex;align-items:center;padding:0 10px;color:#b0b0b0;font-size:15px}
+.inputbar .ico{width:26px;height:26px;border-radius:50%;border:1.5px solid #555;color:#555;display:flex;align-items:center;justify-content:center;font-size:16px}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+/* report */
+#report{background:#f7f2ea;color:#2a2320;overflow:hidden}
+#report .rp{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.page{min-height:100%;scroll-snap-align:start;padding:58px 26px 70px;display:flex;flex-direction:column;justify-content:center;position:relative;box-sizing:border-box}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(circle at 85% 10%,rgba(240,190,140,.25),transparent 55%),radial-gradient(circle at 10% 95%,rgba(200,160,120,.18),transparent 50%)}
+.page>*{position:relative}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#b07d4f;font-weight:600;margin-bottom:10px}
+.big{font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.5px}
+.huge{font-size:64px;font-weight:800;line-height:1;letter-spacing:-2px;color:#b07d4f}
+.p{font-size:15px;line-height:1.85;color:#5a4c43;margin-top:12px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.page.in .fade{opacity:1;transform:none}
+.page.in .fade:nth-child(2){transition-delay:.12s}
+.page.in .fade:nth-child(3){transition-delay:.24s}
+.page.in .fade:nth-child(4){transition-delay:.36s}
+.page.in .fade:nth-child(5){transition-delay:.48s}
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.qcard{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(120,90,60,.08);display:flex;gap:10px;align-items:flex-start}
+.qcard .av{width:30px;height:30px;border-radius:4px;object-fit:cover;flex:none}
+.qcard .t{font-size:13px;color:#9b8a7c;margin-bottom:2px}
+.qcard .c{font-size:14.5px;line-height:1.6;color:#2a2320}
+.qcard.me{flex-direction:row-reverse;text-align:right;background:#fff6e5}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(120,90,60,.07)}
+.stat .n{font-size:30px;font-weight:800;color:#b07d4f;line-height:1}
+.stat .n small{font-size:13px;font-weight:600;margin-left:2px}
+.stat .l{font-size:12px;color:#8d7c6e;margin-top:6px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:baseline}
+.word{background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;color:#8a5a33;box-shadow:0 3px 10px rgba(120,90,60,.08)}
+.heart{width:11px;height:11px;background:#e26d5a;display:inline-block;transform:rotate(-45deg);position:relative;margin-left:6px;vertical-align:middle}
+.heart:before,.heart:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#e26d5a}
+.heart:before{top:-5.5px;left:0}.heart:after{top:0;left:5.5px}
+.toggle{display:inline-flex;background:#efe4d6;border-radius:999px;padding:3px;margin-top:14px;align-self:flex-start}
+.toggle button{border:0;background:transparent;padding:6px 16px;border-radius:999px;font-size:13px;color:#8d7c6e;font-weight:600;cursor:pointer}
+.toggle button.on{background:#fff;color:#b07d4f;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.heap{position:relative;height:150px;margin-top:18px}
+.heap .w{position:absolute;white-space:nowrap;color:#8a5a33;font-weight:700;opacity:.85}
+.timeline{margin-top:16px;border-left:2px solid #e6d5c2;padding-left:16px;display:flex;flex-direction:column;gap:16px}
+.tl{position:relative}
+.tl:before{content:"";position:absolute;left:-21px;top:6px;width:8px;height:8px;border-radius:50%;background:#b07d4f;box-shadow:0 0 0 3px #f7f2ea}
+.tl .d{font-size:12px;color:#b07d4f;font-weight:700;letter-spacing:1px}
+.tl .t{font-size:14.5px;line-height:1.7;color:#4a3f38;margin-top:2px}
+.voiceplay{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;margin-top:14px;box-shadow:0 4px 14px rgba(120,90,60,.1);cursor:pointer;width:fit-content;max-width:100%}
+.voiceplay .av{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.voiceplay .pl{font-size:13px;color:#8a5a33;font-weight:700}
+.voiceplay .tag{font-size:11px;color:#b3a193}
+.letters{position:relative;margin-top:16px}
+.letter{display:none;background:#fff;border-radius:16px;padding:18px 18px 16px;box-shadow:0 6px 20px rgba(120,90,60,.1)}
+.letter.on{display:block;animation:pop .35s ease-out}
+.letter .lh{font-size:12px;color:#b07d4f;letter-spacing:1px;font-weight:700;margin-bottom:10px}
+.letter .lt{font-size:14.5px;line-height:1.9;color:#4a3f38;margin-bottom:10px;text-indent:2em}
+.letter .lt.end{color:#b07d4f;font-weight:700;margin-bottom:0}
+.letterbar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;color:#b3a193;gap:10px}
+.lnav{display:flex;align-items:center;gap:12px}
+.lnav button{width:32px;height:32px;border-radius:50%;border:none;background:#fff;color:#b07d4f;font-size:16px;line-height:1;box-shadow:0 4px 12px rgba(120,90,60,.12);cursor:pointer;transition:transform .15s,opacity .2s}
+.lnav button:active{transform:scale(.88)}
+.lnav button:disabled{opacity:.3;cursor:default;box-shadow:none}
+.lnav .lc{font-size:12px;color:#b07d4f;font-weight:700;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+#closeAllBtn{display:block;margin-left:0}
+/* ===== 文章花哨背景 ===== */
+#article{background:
+  radial-gradient(circle at 12% 8%, rgba(224,122,106,.22), transparent 45%),
+  radial-gradient(circle at 88% 20%, rgba(176,125,79,.20), transparent 50%),
+  radial-gradient(circle at 50% 95%, rgba(255,214,180,.45), transparent 55%),
+  linear-gradient(170deg,#fff8ef 0%,#f7ecdd 45%,#f1dfc8 100%);
+  position:relative}
+#article::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(176,125,79,.16) 1px, transparent 1px);
+  background-size:18px 18px;opacity:.7;z-index:0}
+#article::after{content:"";position:absolute;inset:-30% -10%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,.55) 60deg, rgba(255,255,255,0) 120deg);
+  animation:sweep 14s linear infinite;opacity:.35}
+@keyframes sweep{to{transform:rotate(360deg)}}
+#article .wrap{position:relative;z-index:1}
+#article .nav2{background:linear-gradient(180deg,rgba(255,250,243,.96),rgba(255,250,243,.7));border-bottom:1px solid rgba(176,125,79,.18);backdrop-filter:blur(6px)}
+#article .nav2 .title{font-weight:700;letter-spacing:2px}
+
+.letter{position:relative;overflow:hidden;border-radius:20px;padding:22px 20px 20px;
+  background:linear-gradient(145deg,#fffefb 0%,#fff7ec 55%,#fdf0e0 100%);
+  border:1px solid rgba(176,125,79,.28);
+  box-shadow:0 12px 34px rgba(150,110,70,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  animation:letterIn .5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes letterIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.letter::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,#e07a6a,#b07d4f 55%,#d9a76e)}
+.letter::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,122,106,.18),transparent 70%);pointer-events:none}
+.letter .lh{font-size:12px;letter-spacing:1px;font-weight:700;color:#a06a3c;
+  display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.letter .lh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(176,125,79,.5),transparent)}
+.letter .lh .tag{background:linear-gradient(135deg,#e07a6a,#c0584a);color:#fff;
+  padding:3px 9px;border-radius:999px;font-size:11px;letter-spacing:1px;
+  box-shadow:0 3px 9px rgba(192,88,74,.32)}
+.letter .lt{font-size:15px;line-height:2;color:#46382f;margin-bottom:10px;text-indent:2em;
+  position:relative;z-index:1}
+.letter .lt.end{color:#b4553f;font-weight:700;text-indent:0;text-align:center;
+  margin-top:6px;padding-top:12px;border-top:1px dashed rgba(176,125,79,.35)}
+.scrap{position:absolute;pointer-events:none;user-select:none;font-weight:700;
+  color:rgba(224,122,106,.16);letter-spacing:2px}
+.scrap1{font-size:46px;top:8px;right:14px;transform:rotate(8deg)}
+.scrap2{font-size:22px;bottom:10px;left:16px;transform:rotate(-6deg);color:rgba(176,125,79,.2)}
+.letterbar .lb i{width:7px;height:7px;background:rgba(176,125,79,.28)}
+.letterbar .lb i.on{background:linear-gradient(135deg,#e07a6a,#b07d4f);width:18px}
+#closeAllBtn{background:linear-gradient(135deg,#e07a6a,#b07d4f);box-shadow:0 10px 24px rgba(192,88,74,.35);
+  border-radius:999px;padding:13px 36px;margin-top:20px;letter-spacing:1px}
+
+.letters.swipe{animation:sw .22s ease-out}
+@keyframes sw{from{opacity:.2;transform:translateX(14px)}to{opacity:1;transform:none}}
+.letters.swipe.back{animation:swb .22s ease-out}
+@keyframes swb{from{opacity:.2;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.letterbar .lb{display:flex;gap:6px}
+.letterbar .lb i{width:6px;height:6px;border-radius:50%;background:#e0d0bc}
+.letterbar .lb i.on{background:#b07d4f;width:16px;border-radius:3px}
+.timer{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(120,90,60,.1);align-self:flex-start;font-size:13px;color:#8a5a33;font-weight:700}
+.timer .num{font-variant-numeric:tabular-nums}
+.timer .pulse{width:8px;height:8px;border-radius:50%;background:#e26d5a;animation:pb 1.2s infinite}
+@keyframes pb{0%,100%{opacity:.3}50%{opacity:1}}
+.endpage{text-align:center;align-items:center}
+.endpage .big{font-size:30px}
+.btn{display:inline-block;margin-top:26px;border:0;background:#b07d4f;color:#fff;font-size:15px;font-weight:700;padding:13px 34px;border-radius:999px;cursor:pointer;box-shadow:0 8px 20px rgba(176,125,79,.35)}
+.btn:active{transform:scale(.96)}
+.hint{font-size:12px;color:#b3a193;margin-top:14px;letter-spacing:1px;animation:bob 1.6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#report .dots{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}
+#report .dots i{width:5px;height:5px;border-radius:50%;background:#d8c8b5;transition:all .3s}
+#report .dots i.on{background:#b07d4f;height:14px;border-radius:3px}
+#blackout{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:99}
+#blackout.on{opacity:1;pointer-events:auto}
+#endnote{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7d6c2;opacity:0;transition:opacity 1.6s .6s;z-index:100;pointer-events:none;text-align:center;padding:30px}
+#endnote.on{opacity:1;pointer-events:auto}
+#endnote .t{font-size:18px;font-weight:600;letter-spacing:2px}
+#endnote .s{font-size:12px;color:#8a7a6a;margin-top:12px;letter-spacing:1px}
+
+/* choice buttons */
+#choice{background:#f7f2ea}
+.choice{padding:60px 24px 60px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:100%;box-sizing:border-box}
+.choice .tt{font-size:12px;letter-spacing:3px;color:#b07d4f;font-weight:600;margin-bottom:6px}
+.choice .hd{font-size:30px;font-weight:800;color:#2a2320;line-height:1.3;margin-bottom:10px}
+.choice .btns{display:flex;gap:12px;margin-top:8px}
+.choice .btns button{flex:1;border:0;border-radius:18px;padding:22px 12px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(176,125,79,.25);line-height:1.5}
+.choice .btns button small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:6px}
+.choice .btns .b1{background:linear-gradient(160deg,#c99161,#a9753f)}
+.choice .btns .b2{background:linear-gradient(160deg,#e07a6a,#c0584a)}
+.choice .btns button:active{transform:scale(.97)}
+/* article screen */
+#article{background:#f7f2ea;color:#2a2320;overflow:hidden}
+#article .wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 20px 70px}
+#article .nav2{height:50px;display:flex;align-items:center;justify-content:center;position:relative;background:#f7f2ea;color:#2a2320;border-bottom:.5px solid #e6d5c2;flex:none}
+#article .nav2 .back{position:absolute;left:12px;font-size:24px;cursor:pointer;padding:4px 8px}
+#article .nav2 .title{font-size:17px;font-weight:600}
+#article .letters{margin-top:4px}
+#article .letter .lt{font-size:15px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="phone">
+
+  <!-- 主屏幕 -->
+  <div class="screen" id="home">
+    <status><span class="tm">21:31</span><span class="st-right">▂▄▆ <span class="bat"><i></i></span></span></status>
+    <div class="clock"><div class="t">21:31</div><div class="d">12月26日 星期六</div></div>
+    <div id="apps">
+      <div class="app" id="appWx"><div class="ic wx"><svg width="40" height="40" viewBox="0 0 48 48"><path fill="#fff" d="M19 8C10.7 8 4 13.6 4 20.5c0 3.9 2.2 7.4 5.7 9.7l-1.4 4.3 5-2.5c1.8.5 3.7.8 5.7.8.6 0 1.2 0 1.8-.1-.4-1.2-.6-2.4-.6-3.7 0-7 6.8-12.7 15.2-12.7.6 0 1.1 0 1.7.1C35.4 11.2 27.9 8 19 8zm-5.2 9.2a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6zm10.4 0a1.8 1.8 0 110-3.6 1.8 1.8 0 010 3.6z" transform="translate(2 2)"/><path fill="#fff" d="M44 29.3c0-5.6-5.4-10.2-12.1-10.2s-12.1 4.6-12.1 10.2 5.4 10.2 12.1 10.2c1.4 0 2.8-.2 4.1-.6l4.2 2.1-1.1-3.6C41.9 35.6 44 32.6 44 29.3zm-16.2-1.8a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm8.4 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" transform="translate(2 2) scale(.92)"/></svg></div><span>微信</span><span class="badge" id="wxBadge">1</span></div>
+    </div>
+    <div class="ghost-row"><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div></div>
+    <div class="bar"></div>
+  </div>
+
+  <!-- 微信 -->
+  <div class="screen hidden" id="wechat">
+    <status style="background:#ededed;color:#191919;padding-top:10px"><span class="tm on">21:31</span><span class="st-right">▂▄▆ <span class="bat" style="border-color:#191919"><i style="background:#191919"></i></span></span></status>
+    <div class="nav"><span class="title">微信</span><span class="more">＋</span></div>
+    <div class="list">
+      <div class="cell" id="chatCell">
+        <img class="av" src="assets/av/her.jpg">
+        <div class="mid"><div class="nm" id="cellName">卢丹莉</div><div class="sub" id="cellSub"></div></div>
+        <div class="rt" id="cellTime">刚刚</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聊天 -->
+  <div class="screen hidden" id="chat">
+    <status style="background:#ededed;color:#191919;padding-top:10px"><span class="tm on">21:31</span><span class="st-right">▂▄▆ <span class="bat" style="border-color:#191919"><i style="background:#191919"></i></span></span></status>
+    <div class="nav"><span class="back" id="chatBack">‹</span><span class="title" id="chatTitle">卢丹莉</span><span class="more">···</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="inputbar"><div class="ico">＋</div><div class="box">发消息…</div></div>
+  </div>
+
+
+  <!-- 年度报告 / 写给你的话 选择 -->
+  <div class="screen hidden" id="choice">
+    <div class="choice">
+      <div class="tt">2026 · 年度报告</div>
+      <div class="hd">这一年，<br>我们的故事</div>
+      <div class="btns">
+        <button class="b1" id="goReport">年度报告<small>点开这一年的报告</small></button>
+        <button class="b2" id="goArticle">写给你的话<small>那些我写下的字</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 写给你的话 -->
+  <div class="screen hidden" id="article">
+    <status style="background:#f7f2ea;color:#2a2320;padding-top:10px"><span class="tm on">21:31</span><span class="st-right">▂▄▆ <span class="bat" style="border-color:#2a2320"><i style="background:#2a2320"></i></span></span></status>
+    <div class="nav2"><span class="back" id="articleBack">‹</span><span class="title">写给你的话</span></div>
+    <div class="wrap">
+      <div class="letters" id="letters">
+    <div class="letter" data-i="0">
+      <div class="scrap scrap1">2026</div>
+      <div class="scrap scrap2">那年</div>
+      <div class="lh"><span class="tag">2026</span>这一年</div>
+      <div class="lt">2026年，我和你好像没干什么大事。</div>
+      <div class="lt">就是一天一天地过，过着过着就到了年底。</div>
+    </div>
+
+    <div class="letter" data-i="1">
+      <div class="scrap scrap1">♡</div>
+      <div class="scrap scrap2">遇见</div>
+      <div class="lh"><span class="tag">遇见</span>才遇到你</div>
+      <div class="lt">我曾以为没有女孩子真心待我，知道遇到了你。</div>
+    </div>
+
+    <div class="letter" data-i="2">
+      <div class="scrap scrap1">等着</div>
+      <div class="scrap scrap2">叮</div>
+      <div class="lh"><span class="tag">等</span>你亮起来的那刻</div>
+      <div class="lt">你忙的时候消息回得慢，</div>
+      <div class="lt">我就盯着屏幕等，</div>
+      <div class="lt">你一出现，我这边一下就亮了。</div>
+    </div>
+
+    <div class="letter" data-i="3">
+      <div class="scrap scrap1">跑偏</div>
+      <div class="scrap scrap2">东·西</div>
+      <div class="lh"><span class="tag">跑偏</span>谁也不让谁</div>
+      <div class="lt">聊着聊着话题就跑偏，</div>
+      <div class="lt">我说东你说西，谁也不肯让谁。</div>
+      <div class="lt">后来你连我说过什么都不漏，</div>
+      <div class="lt">我假装不在意，心里其实高兴了好久。</div>
+    </div>
+
+    <div class="letter" data-i="4">
+      <div class="scrap scrap1">嗯</div>
+      <div class="scrap scrap2">两分钟</div>
+      <div class="lh"><span class="tag">冷场</span>气两分钟</div>
+      <div class="lt">也有冷场的时候，</div>
+      <div class="lt">我打一大段字，你只回一个嗯，</div>
+      <div class="lt">我气了两分钟，又自己凑过去找话说。</div>
+    </div>
+
+    <div class="letter" data-i="5">
+      <div class="scrap scrap1">♡</div>
+      <div class="scrap scrap2">位置</div>
+      <div class="lh"><span class="tag">真实的你</span>都记着</div>
+      <div class="lt">还有时候你的撒娇你的小脾气我都记着这是真实的你，我的心也永远有你的位置。</div>
+    </div>
+
+    <div class="letter" data-i="6">
+      <div class="scrap scrap1">琐碎</div>
+      <div class="scrap scrap2">算不清</div>
+      <div class="lh"><span class="tag">舍不得</span>这些琐碎</div>
+      <div class="lt">这一年最舍不得的就是这些琐碎。</div>
+      <div class="lt">算不清，也说不明白，</div>
+      <div class="lt end">只知道位置还是你，就还想这样过下去。</div>
+    </div>
+  </div>
+  <div class="letterbar" id="letterbar"></div>
+    </div>
+  </div>
+
+  <!-- 年度报告 -->
+  <div class="screen hidden" id="report">
+    <div class="rp" id="rp">
+<section class="page">
+  <div class="fade eyebrow">2026 · 年度报告</div>
+  <div class="fade big">我们的故事<br>开始于<br><span style="color:#b07d4f">11月2日</span></div>
+  <div class="fade p">从那天起，<br>这条聊天记录就再没停过。</div>
+  <div class="fade hint" style="margin-top:28px">上滑，打开这一年 ↓</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 01 · 起点</div>
+  <div class="fade big">11月15日<br>下午 15:35</div>
+  <div class="fade p">“我通过了你的朋友验证请求，<br>现在我们可以开始聊天了。”</div>
+  <div class="cards fade">
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 21:56</div><div class="c">哥哥</div></div></div>
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我 · 21:56</div><div class="c">咋啦</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 21:57</div><div class="c">你那时候打语音不是跟我要红包嘛</div></div></div>
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我 · 22:06</div><div class="c">我会一直陪你的</div></div></div>
+  </div>
+  <div class="fade p">第一句，是你先叫的哥哥。</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 02 · 数字</div>
+  <div class="fade big">这一年，<br>我们说了太多话</div>
+  <div class="fade statgrid">
+    <div class="stat"><div class="n">3,201</div><div class="l">条消息</div></div>
+    <div class="stat"><div class="n">42<small>天</small></div><div class="l">天天都在说话</div></div>
+    <div class="stat"><div class="n">13,552<small>字</small></div><div class="l">打出来的字</div></div>
+    <div class="stat"><div class="n">56<small>次</small></div><div class="l">语音 / 视频通话 · 共约 11 小时</div></div>
+    <div class="stat"><div class="n">37<small>条</small></div><div class="l">语音 · 128 秒</div></div>
+    <div class="stat"><div class="n">667<small>个</small></div><div class="l">表情 · 图片 · 视频</div></div>
+    <div class="stat"><div class="n">5.2<small>字</small></div><div class="l">每句平均长度</div></div>
+    <div class="stat"><div class="n">121<small>条</small></div><div class="l">在凌晨 0-5 点发出</div></div>
+  </div>
+  <div class="fade p">最短的句子是一个字，<br>最长的那天，我们聊到凌晨。</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 03 · 高频词</div>
+  <div class="fade big">你们最常说的词</div>
+  <div class="fade toggle" id="wtoggle">
+    <button class="on" data-w="her">你</button>
+    <button data-w="me">我</button>
+  </div>
+  <div class="fade words" id="wordCloud"></div>
+  <div class="fade p" id="wordNote"></div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 04 · 你说的</div>
+  <div class="fade big">“哥哥”</div>
+  <div class="fade p">你一共叫了 163 次哥哥。<br>单独一句“哥哥”，就有 80 次。</div>
+  <div class="cards fade">
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你</div><div class="c">我就想叫叫你嘛</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你</div><div class="c">哥哥~</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你</div><div class="c">你会一直给我讲故事的对不对</div></div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 05 · 我说的</div>
+  <div class="fade big">“在干嘛”</div>
+  <div class="fade p">我问了你 54 次在干嘛。<br>问了你 31 次“早”。<br>说了 19 次“乖”。</div>
+  <div class="cards fade">
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我</div><div class="c">在干嘛</div></div></div>
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我</div><div class="c">抱抱</div></div></div>
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我</div><div class="c">今天多给你讲两个故事</div></div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 06 · 深夜</div>
+  <div class="fade big">凌晨<br><span style="color:#b07d4f">20:00 - 23:00</span></div>
+  <div class="fade p">我们的大多数语音、视频通话，都打在这个时段。<br>一共 56 次，加起来 11 小时 16 分 23 秒。</div>
+  <div class="cards fade">
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 11-20 23:13</div><div class="c">通话时长 50:56</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 12-10 22:10</div><div class="c">我不舒服<br>想哭<br>想听故事了</div></div></div>
+  </div>
+  <div class="fade timer"><span class="pulse"></span>22:11 说好 10:20 讲<span style="opacity:.4">→</span><span class="num" data-to="36">0</span> 分钟后才接通</div>
+  <div class="fade p">你数着点，等到了 10:47。</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 07 · 语音</div>
+  <div class="fade big">几条留着的<br>声音</div>
+  <div class="fade p">11 月 22 日晚上，你一口气发了 14 条语音。<br>37 条语音，一共 128 秒。</div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0022_2875.wav"><img class="av" src="assets/av/her.jpg"><span class="pl">▶ 你的声音 · 4.3″</span><span class="tag">11-22 21:50</span></div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0026_2914.wav"><img class="av" src="assets/av/her.jpg"><span class="pl">▶ 你的声音 · 4.1″</span><span class="tag">11-23 12:03</span></div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0031_427.wav"><img class="av" src="assets/av/me.jpg"><span class="pl">▶ 我的声音 · 6.4″</span><span class="tag">12-12 19:52</span></div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0036_123.wav"><img class="av" src="assets/av/me.jpg"><span class="pl">▶ 我的声音 · 4.2″</span><span class="tag">12-19 18:48</span></div>
+  <div class="fade p">128 秒的声音，一直存着。</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 08 · 记得的事</div>
+  <div class="fade big">这一年<br>我记住的小事</div>
+  <div class="fade timeline">
+    <div class="tl"><div class="d">11-15</div><div class="t">你叫了第一声“哥哥”，发了第一个红包。</div></div>
+    <div class="tl"><div class="d">11-22</div><div class="t">你洗着澡，说“你帮我吹哥哥”。</div></div>
+    <div class="tl"><div class="d">12-10</div><div class="t">厂里着了火，你说“我又不怕，习惯了都”。</div></div>
+    <div class="tl"><div class="d">12-13</div><div class="t">你一点一点搓了个手工，说“很冻手”。</div></div>
+    <div class="tl"><div class="d">12-14</div><div class="t">你发了三遍：你是独一无二的玫瑰。</div></div>
+    <div class="tl"><div class="d">12-22</div><div class="t">冬至，你说第一条祝福要送给我。</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 09 · 说过的</div>
+  <div class="fade big" style="font-size:26px;line-height:1.6">“世界上有 5000 朵和你一模一样的花，<br>但只有你是我独一无二的玫瑰。”</div>
+  <div class="fade p">“如果你下午四点钟来，<br>那么从三点钟起我就开始感到幸福。</div>
+  <div class="fade p">想要和他人制造羁绊，<br>就要承担掉眼泪的风险。<br>我们不怕掉眼泪，但是要值得。”</div>
+  <div class="fade p">“愿你熬过的每一个寒冬，<br>最终都能换来一个繁花似锦的春天。”</div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 10 · 想你</div>
+  <div class="fade big">“想你”<br>说了 24 次</div>
+  <div class="fade p">你说 15 次，我说了 9 次。</div>
+  <div class="cards fade">
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 11-16</div><div class="c">超级超级想你呀</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 11-17</div><div class="c">我也想你呀，哥哥</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 11-30</div><div class="c">想你又不能给钱钱</div></div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 11 · 晚安</div>
+  <div class="fade big">“晚安”<br>说了 18 次</div>
+  <div class="fade p">还有 25 次“mua”，<br>和 22+25 次“抱抱”。</div>
+  <div class="cards fade">
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 12-13 00:00</div><div class="c">哥哥晚安 明天打爱你呀mua</div></div></div>
+    <div class="qcard"><img class="av" src="assets/av/her.jpg"><div><div class="t">你 · 12-13 00:05</div><div class="c">要亲亲<br>抱抱</div></div></div>
+    <div class="qcard me"><img class="av" src="assets/av/me.jpg"><div><div class="t">我 · 12-13 00:06</div><div class="c">抱抱 mua</div></div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="fade eyebrow">CHAPTER 12 · 那天</div>
+  <div class="fade big">12月19日<br>好多话想对你说</div>
+  <div class="fade p">那天我发了 3 条语音，<br>一条都没录成话。</div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0034_119.wav"><img class="av" src="assets/av/me.jpg"><span class="pl">▶ 我的声音 · 3.3″</span><span class="tag">12-19 18:47</span></div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0035_121.wav"><img class="av" src="assets/av/me.jpg"><span class="pl">▶ 我的声音 · 1.6″</span><span class="tag">12-19 18:48</span></div>
+  <div class="fade voiceplay" data-src="assets/voice/voice_0036_123.wav"><img class="av" src="assets/av/me.jpg"><span class="pl">▶ 我的声音 · 4.2″</span><span class="tag">12-19 18:48</span></div>
+  <div class="fade p">你回：“打字，我后面有我妹，听不了。”</div>
+</section>
+<section class="page endpage">
+  <div class="fade eyebrow">THE END · 2026</div>
+  <div class="fade big">我们的故事<br>要持续很久很久</div>
+  <div class="fade p">不止 2026，<br>不止这 42 天。</div>
+  <div class="fade p" style="margin-top:26px;color:#b07d4f;font-weight:700">11月2日开始的，一直写下去。<span class="heart"></span></div>
+  <div class="fade"><button class="btn" id="endBtn">合上这一年</button></div>
+</section></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+</div>
+<div id="blackout"></div>
+<div id="endnote"><div class="t">我们的故事，还会继续很久很久</div><div class="s">2026 · 冬</div></div>
+
+<script>
+const A = {
+  me: 'assets/av/me.jpg',
+  her: 'assets/av/her.jpg',
+  herName: '你',
+  herId: '1910967341'
+};
+const $ = s => document.querySelector(s);
+const msgsEl = $('#msgs');
+
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden')); $('#'+id).classList.remove('hidden'); }
+function scrollBottom(){ msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+let chatStarted = false;
+
+function addMsg(side, html, cls=''){
+  const d = document.createElement('div');
+  d.className = 'msg ' + side + ' ' + cls;
+  d.innerHTML = `<img class="av" src="${side==='right'?A.me:A.her}"><div class="bub ${side==='right'?'me':''} ${cls}">${html}</div>`;
+  msgsEl.appendChild(d); scrollBottom(); return d;
+}
+function addSys(text){
+  const d=document.createElement('div'); d.className='msg sysrow';
+  d.innerHTML=`<div class="bub sys">${text}</div>`; msgsEl.appendChild(d); scrollBottom();
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+
+function typing(side){
+  const d = document.createElement('div');
+  d.className = 'msg ' + side;
+  d.innerHTML = `<img class="av" src="${side==='right'?A.me:A.her}"><div class="bub ${side==='right'?'me':''}" style="padding:0"><div class="typing"><i></i><i></i><i></i></div></div>`;
+  msgsEl.appendChild(d); scrollBottom(); return d;
+}
+
+async function startChat(){
+  if(chatStarted) return; chatStarted = true;
+  show('chat'); msgsEl.innerHTML='';
+  await wait(500);
+  const t = typing('left'); await wait(1200); t.remove();
+  addMsg('left','开始2026年年度报告');
+  await wait(700);
+  const t2 = typing('right'); await wait(900); t2.remove();
+  addMsg('right','开始2026年年度报告');
+  await wait(700);
+  addSys('正在翻聊天记录…');
+  await wait(500);
+  for(let i=0;i<4;i++){ await wait(350); const dots = msgsEl.querySelector('.msg.sysrow:last-child'); }
+  await wait(300);
+  // 选一个
+  await wait(600);
+  show('choice');
+}
+
+function startReport(){
+  const rp = $('#rp');
+  const pages = document.querySelectorAll('.page');
+  // dots
+  const dots = $('#dots');
+  pages.forEach((_,i)=>{ const d=document.createElement('i'); dots.appendChild(d); });
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in');
+        const i = [...pages].indexOf(e.target);
+        [...dots.children].forEach((d,j)=>d.classList.toggle('on', j===i));
+      }
+    });
+  },{threshold:.4});
+  pages.forEach(p=>io.observe(p));
+  pages[0].classList.add('in');
+  // page click -> scroll next
+  rp.addEventListener('click', e=>{
+    if(e.target.closest('.voiceplay')||e.target.closest('.toggle')||e.target.closest('.btn')) return;
+  });
+}
+
+// 语音播放
+document.addEventListener('click', e=>{
+  const v = e.target.closest('.voiceplay, .bub.voice');
+  if(!v) return;
+  const audio = new Audio(v.dataset.src);
+  audio.play().catch(()=>{});
+  v.classList.add('playing');
+  audio.onended = ()=>v.classList.remove('playing');
+});
+
+async function closePage(){
+  $('#blackout').classList.add('on');
+  await wait(1400);
+  $('#endnote').classList.add('on');
+  await wait(3500);
+  window.close();
+  setTimeout(()=>{ document.body.innerHTML='<div style="color:#555;font:13px sans-serif;position:fixed;inset:0;display:flex;align-items:center;justify-content:center">已关闭 · 可直接关掉标签页</div>'; }, 600);
+}
+
+const WORDS = {"her": [["哥哥", 163], ["好", 142], ["想", 83], ["吃", 71], ["抱抱", 47], ["mua", 25], ["早上好", 25], ["睡", 25], ["累", 19], ["嘻嘻", 13], ["嘿嘿", 10], ["对不起", 4], ["喜欢", 4]], "me": [["在干嘛", 54], ["早", 31], ["mua", 28], ["抱抱", 49], ["想你", 9], ["乖", 19], ["吃", 69], ["睡", 28], ["笨", 6], ["摸摸", 16], ["嗯嗯", 19], ["咋了", 26]]};
+
+// ---- 词云 ----
+function renderWords(who){
+  const box = document.getElementById('wordCloud');
+  const note = document.getElementById('wordNote');
+  const arr = WORDS[who]; box.innerHTML='';
+  const max = Math.max(...arr.map(a=>a[1]));
+  arr.forEach(([w,n])=>{
+    const s = Math.round(14 + (n/max)*22);
+    const el = document.createElement('span');
+    el.className='word'; el.textContent = w + ' ' + n;
+    el.style.fontSize = s+'px';
+    el.style.opacity = 0.75 + (n/max)*0.25;
+    box.appendChild(el);
+  });
+  note.textContent = who==='her' ? '你说得最多的是：哥哥。' : '我说得最多的是：在干嘛。';
+}
+document.getElementById('wtoggle').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#wtoggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderWords(b.dataset.w);
+});
+renderWords('her');
+// ---- 文章 ----
+function renderLetters(){
+  const ls=[...document.querySelectorAll('#letters .letter')];
+  const wrap=document.getElementById('letters');
+  ls.forEach(l=>l.classList.remove('on'));
+  let bar=document.getElementById('letterbar');
+  if(!bar){ bar=document.createElement('div'); bar.id='letterbar'; bar.className='letterbar'; wrap.parentNode.insertBefore(bar, wrap.nextSibling); }
+  bar.innerHTML='';
+  const lb=document.createElement('div'); lb.className='lb';
+  ls.forEach((l,i)=>{ const d=document.createElement('i'); if(i===0)d.classList.add('on'); lb.appendChild(d); });
+  const nav=document.createElement('div'); nav.className='lnav';
+  const prev=document.createElement('button'); prev.innerHTML='‹'; prev.setAttribute('aria-label','上一封');
+  const cnt=document.createElement('span'); cnt.className='lc';
+  const next=document.createElement('button'); next.innerHTML='›'; next.setAttribute('aria-label','下一封');
+  nav.appendChild(prev); nav.appendChild(cnt); nav.appendChild(next);
+  bar.appendChild(lb); bar.appendChild(nav);
+  let btn=document.getElementById('closeAllBtn');
+  if(!btn){
+    btn=document.createElement('button');
+    btn.id='closeAllBtn'; btn.className='btn'; btn.textContent='合上这一年';
+    btn.style.display='none';
+    bar.parentNode.insertBefore(btn, bar.nextSibling);
+  }
+  btn.onclick=()=>closePage();
+  let cur=0;
+  function showL(i, dir){
+    i = Math.max(0, Math.min(ls.length-1, i));
+    ls.forEach((l,j)=>l.classList.toggle('on', j===i));
+    [...lb.children].forEach((d,j)=>d.classList.toggle('on', j===i));
+    cnt.textContent = (i+1) + ' / ' + ls.length;
+    prev.disabled = i===0;
+    next.disabled = i===ls.length-1;
+    btn.style.display = i===ls.length-1 ? 'inline-block' : 'none';
+    wrap.classList.remove('swipe','back');
+    void wrap.offsetWidth;
+    if(dir) wrap.classList.add('swipe'); if(dir<0) wrap.classList.add('back');
+    cur=i;
+  }
+  prev.onclick = (e)=>{ e.stopPropagation(); if(cur>0) showL(cur-1,-1); };
+  next.onclick = (e)=>{ e.stopPropagation(); if(cur<ls.length-1) showL(cur+1,1); };
+  document.addEventListener('keydown', e=>{
+    if(document.getElementById('article').classList.contains('hidden')) return;
+    if(e.key==='ArrowLeft'){ if(cur>0) showL(cur-1,-1); }
+    if(e.key==='ArrowRight'){ if(cur<ls.length-1) showL(cur+1,1); }
+  });
+  let sx=0, sy=0, moved=false;
+  wrap.addEventListener('touchstart', e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; moved=false; }, {passive:true});
+  wrap.addEventListener('touchmove', e=>{ const t=e.touches[0]; if(Math.abs(t.clientX-sx)>30 && Math.abs(t.clientX-sx)>Math.abs(t.clientY-sy)) moved=true; }, {passive:true});
+  wrap.addEventListener('touchend', e=>{
+    if(!moved) return;
+    const t=e.changedTouches[0]; const dx=t.clientX-sx;
+    if(dx<-40 && cur<ls.length-1) showL(cur+1,1);
+    else if(dx>40 && cur>0) showL(cur-1,-1);
+  });
+  showL(0,0);
+}
+renderLetters();
+// ---- 12-10 秒表 ----
+(function(){
+  const nums=[...document.querySelectorAll('.timer .num')];
+  nums.forEach(el=>{
+    const target=+el.dataset.to;
+    if(!target) return;
+    let start=performance.now();
+    function tick(now){
+      const p=Math.min(1,(now-start)/1600);
+      const v=Math.round(target*(1-Math.pow(1-p,3)));
+      el.textContent=v;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+
+// 绑定
+$('#appWx').onclick = ()=>{
+  $('#wxBadge').style.display='none';
+  show('wechat');
+  $('#cellSub').textContent='[草稿] 开始2026年年度报告';
+};
+$('#chatCell').onclick = startChat;
+$('#goReport').onclick = ()=>{ show('report'); startReport(); };
+$('#goArticle').onclick = ()=>{ show('article'); };
+$('#articleBack').onclick = ()=>{ show('choice'); };
+$('#chatBack').onclick = ()=>{ show('wechat'); };
+
+document.getElementById('endBtn').addEventListener('click', ()=>{ show('choice'); });
+
+</script>
+</body>
+</html>
